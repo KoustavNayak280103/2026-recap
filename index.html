@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Our 2026 — Koustav & Simmu</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+          colors: {
+            plum: {
+              950: '#120814',
+              900: '#1c0d1f',
+              800: '#2d1432',
+              700: '#451d4c',
+            },
+            rosegold: {
+              200: '#f7d6ce',
+              300: '#eeb5a7',
+              400: '#e29482',
+              500: '#c97664',
+            },
+            cream: '#fdf6f0',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-deep: #120814;
+      --accent-rose: #e8a598;
+      --accent-blush: #f4c2c2;
+      --cream: #fdf6f0;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+      background: radial-gradient(circle at 20% 20%, #2d1432 0%, #160a19 45%, #0d050f 100%);
+      color: var(--cream);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(232, 165, 152, 0.35);
+      border-radius: 999px;
+    }
+
+    /* Floating Bokeh & Hearts Background */
+    .bokeh-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .bokeh-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.25;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -40px) scale(1.15); }
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -30px;
+      opacity: 0;
+      animation: riseHeart linear infinite;
+      pointer-events: none;
+      user-select: none;
+    }
+    @keyframes riseHeart {
+      0% { transform: translateY(0) scale(0.7) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.38; }
+      85% { opacity: 0.22; }
+      100% { transform: translateY(-105vh) scale(1.15) rotate(25deg); opacity: 0; }
+    }
+
+    /* Glassmorphism Card */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 245, 240, 0.11), rgba(255, 245, 240, 0.04));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(247, 214, 206, 0.18);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Story Frame (9:16 Mobile-First) */
+    .story-frame {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      max-height: 860px;
+      overflow: hidden;
+      background: linear-gradient(165deg, #27102c 0%, #1a0b1e 50%, #120715 100%);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(247, 214, 206, 0.16);
+    }
+    @media (min-width: 640px) {
+      .story-frame {
+        height: 88vh;
+        border-radius: 32px;
+      }
+    }
+
+    /* Slide Transitions */
+    .slide-enter {
+      animation: slideFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Heart Pulse */
+    .heart-glow {
+      animation: heartBeat 2.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(232, 148, 130, 0.65));
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.12); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.08); }
+      70% { transform: scale(1); }
+    }
+
+    /* Vinyl Record Spin */
+    .vinyl-spin {
+      animation: spinRecord 9s linear infinite;
+    }
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+    @keyframes spinRecord {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Polaroid Styling */
+    .polaroid-card {
+      background: #fdfaf7;
+      color: #261522;
+      padding: 7px 7px 20px 7px;
+      border-radius: 4px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .polaroid-card:hover {
+      transform: scale(1.03) rotate(0deg) !important;
+      z-index: 20;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Romantic Finale Polaroid Glow */
+    .finale-polaroid {
+      background: linear-gradient(145deg, rgba(255, 240, 234, 0.16), rgba(226, 148, 130, 0.08));
+      border: 1px dashed rgba(247, 214, 206, 0.48);
+      box-shadow: 0 0 28px rgba(232, 148, 130, 0.22);
+    }
+
+    /* Envelope & Wax Seal Animation */
+    .envelope-wrapper {
+      perspective: 1000px;
+    }
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+      backface-visibility: hidden;
+    }
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+    .letter-sheet {
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s, opacity 0.5s ease 0.2s;
+    }
+
+    /* Award Pop */
+    .award-revealed {
+      animation: popReveal 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popReveal {
+      0% { transform: scale(0.92); }
+      60% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    .progress-fill {
+      transition: width 0.35s ease;
+    }
+
+    /* Animated Equalizer Bars */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .eq-bar {
+      width: 2.5px;
+      border-radius: 2px;
+      background: #eeb5a7;
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+    .eq-playing .eq-bar {
+      animation: eqBounce 0.85s ease-in-out infinite alternate;
+    }
+    .eq-playing .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-playing .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .eq-playing .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+    @keyframes eqBounce {
+      0% { height: 3px; }
+      100% { height: 12px; }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen sm:py-4">
+
+  <!-- Ambient Bokeh & Floating Hearts -->
+  <div class="bokeh-layer" id="bokehLayer">
+    <div class="bokeh-orb w-72 h-72 bg-rosegold-400 top-[-40px] left-[-60px]"></div>
+    <div class="bokeh-orb w-80 h-80 bg-fuchsia-800 bottom-[-60px] right-[-40px]" style="animation-delay: -5s;"></div>
+    <div class="bokeh-orb w-56 h-56 bg-amber-300 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-10" style="animation-delay: -9s;"></div>
+  </div>
+
+  <!-- Confetti Canvas Overlay -->
+  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Persistent Global Background Audio Player -->
+  <audio id="bgMusicPlayer" loop preload="auto"></audio>
+
+  <!-- Main Application Shell -->
+  <div class="relative z-10 w-full flex flex-col items-center justify-center">
+
+    <!-- Top Floating Bar (Mode Toggle + Audio) -->
+    <div class="w-full max-w-[430px] flex items-center justify-between px-3 py-2 sm:mb-2">
+      <div class="flex items-center gap-1.5 bg-white/10 backdrop-blur-md p-1 rounded-full border border-rosegold-200/20">
+        <button id="btnModePlay" onclick="setMode('play')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gradient-to-r from-rosegold-400 to-rose-400 text-plum-950 shadow">
+          ▶ Play Recap
+        </button>
+        <button id="btnModeEdit" onclick="setMode('edit')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all text-cream/80 hover:text-cream">
+          ✎ Customize
+        </button>
+      </div>
+
+      <button id="btnAudioToggle" onclick="toggleAudio()" title="Play / Pause Tum Ho Toh" class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/15 backdrop-blur-md border border-rosegold-200/25 text-rosegold-200 transition-all max-w-[175px]">
+        <span id="audioIcon" class="text-[11px]">▶</span>
+        <span id="audioLabel" class="truncate">♪ Tum Ho Toh</span>
+        <span id="topEqBars" class="eq-bars">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </span>
+      </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODE 1: PLAY RECAP (10-SLIDE INTERACTIVE STORY VIEWER)    -->
+    <!-- ========================================================= -->
+    <main id="playView" class="story-frame flex flex-col justify-between select-none">
+
+      <!-- Top Story Progress Bars -->
+      <div class="relative z-30 px-3 pt-3 pb-1">
+        <div id="progressContainer" class="flex gap-1 w-full">
+          <!-- 10 bars injected by JS -->
+        </div>
+        <div class="flex items-center justify-between mt-2.5 px-1">
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-rosegold-400 to-amber-200 flex items-center justify-center text-[11px] text-plum-950 font-bold shadow">
+              ♥
+            </div>
+            <span id="headerCoupleNames" class="text-xs font-semibold tracking-wide text-cream/90">Koustav & Simmu</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/10 text-rosegold-200">2026</span>
+          </div>
+          <span id="slideCounter" class="text-[11px] font-medium text-cream/60">1 / 10</span>
+        </div>
+      </div>
+
+      <!-- Tap Navigation Zones (Left / Right Edges) -->
+      <div id="tapLeft" onclick="prevSlide()" class="absolute left-0 top-16 bottom-16 w-[14%] z-20 cursor-pointer" title="Previous Slide"></div>
+      <div id="tapRight" onclick="nextSlide()" class="absolute right-0 top-16 bottom-16 w-[14%] z-20 cursor-pointer" title="Next Slide"></div>
+
+      <!-- Dynamic Slide Content Area (justify-start prevents top clipping on tall slides) -->
+      <div id="slideStage" class="relative z-20 flex-1 overflow-y-auto px-4 pt-2 pb-4 flex flex-col justify-start">
+        <!-- Active slide rendered here -->
+      </div>
+
+      <!-- Bottom Navigation Controls -->
+      <div class="relative z-30 px-5 pb-4 pt-2 flex items-center justify-between bg-gradient-to-t from-plum-950/90 via-plum-950/40 to-transparent">
+        <button id="btnPrev" onclick="prevSlide()" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium text-cream/90 backdrop-blur-md transition-all disabled:opacity-30">
+          ← Back
+        </button>
+        <div class="text-[10px] uppercase tracking-widest text-rosegold-200/60 font-medium">
+          Swipe or ← →
+        </div>
+        <button id="btnNext" onclick="nextSlide()" class="px-4 py-2 rounded-full bg-gradient-to-r from-rosegold-400 to-rose-400 hover:brightness-110 text-xs font-bold text-plum-950 shadow-lg transition-all">
+          Next →
+        </button>
+      </div>
+
+      <!-- Polaroid & Video Lightbox Modal -->
+      <div id="polaroidModal" onclick="closePolaroidModal()" class="hidden absolute inset-0 z-40 bg-plum-950/92 backdrop-blur-md flex flex-col items-center justify-center p-5">
+        <button onclick="event.stopPropagation(); closePolaroidModal();" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-cream flex items-center justify-center text-sm font-bold z-50">✕</button>
+        <div id="polaroidModalContent" onclick="event.stopPropagation()" class="w-full max-w-[350px] bg-[#fdfaf7] text-[#261522] p-3 pb-5 rounded-md shadow-2xl">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- MODE 2: CUSTOMIZE (EDITOR VIEW)                           -->
+    <!-- ========================================================= -->
+    <section id="editView" class="hidden story-frame flex-col">
+      <!-- Editor Header -->
+      <div class="px-5 pt-4 pb-3 border-b border-white/10 flex items-center justify-between bg-plum-950/70 backdrop-blur-md">
+        <div>
+          <h2 class="font-serif text-lg font-bold text-rosegold-200">Customize Our 2026</h2>
+          <p class="text-[11px] text-cream/60">Auto-saves • Supports photos & landscape videos</p>
+        </div>
+        <span id="saveIndicator" class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Saved ✓</span>
+      </div>
+
+      <!-- Editor Scrollable Form -->
+      <div id="editorForm" class="flex-1 overflow-y-auto px-4 py-4 space-y-5 text-sm">
+        <!-- Dynamically populated by renderEditor() -->
+      </div>
+
+      <!-- Editor Sticky Footer -->
+      <div class="p-3.5 border-t border-white/10 bg-plum-950/90 backdrop-blur-md flex items-center justify-between gap-2">
+        <button onclick="openResetModal()" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-rose-500/20 text-rose-200 text-xs font-semibold transition-all">
+          ↺ Reset Default
+        </button>
+        <button onclick="setMode('play')" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-rosegold-400 to-rose-400 hover:brightness-110 text-plum-950 font-bold text-xs shadow-lg transition-all">
+          ✨ Preview Our 2026 Story
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card max-w-xs w-full rounded-2xl p-5 text-center space-y-4">
+      <div class="text-3xl">✨</div>
+      <h3 class="font-serif text-lg font-bold text-cream">Reset to Default?</h3>
+      <p class="text-xs text-cream/70 leading-relaxed">This will restore Koustav & Simmu's default 2026 text and clear uploaded photos/videos.</p>
+      <div class="flex gap-2 pt-1">
+        <button onclick="closeResetModal()" class="flex-1 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-cream">Cancel</button>
+        <button onclick="confirmReset()" class="flex-1 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-xs font-semibold text-white">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-plum-900/95 border border-rosegold-300/40 text-rosegold-200 text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Notification
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION JAVASCRIPT                                    -->
+  <!-- ========================================================= -->
+  <script>
+    /*************************************************************************
+     * 1. INDEXEDDB MEDIA STORAGE (PHOTOS, LANDSCAPE VIDEOS & AUDIO)
+     *************************************************************************/
+    const MEDIA_DB_NAME = 'our_2026_koustav_simmu_media_v1';
+    const MEDIA_STORE_NAME = 'media_blobs';
+    let mediaDB = null;
+    const mediaURLCache = {};
+
+    function initMediaDB() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) {
+          resolve();
+          return;
+        }
+        try {
+          const request = indexedDB.open(MEDIA_DB_NAME, 1);
+          request.onupgradeneeded = (event) => {
+            const db = event.target.result;
+            if (!db.objectStoreNames.contains(MEDIA_STORE_NAME)) {
+              db.createObjectStore(MEDIA_STORE_NAME);
+            }
+          };
+          request.onsuccess = (event) => {
+            mediaDB = event.target.result;
+            try {
+              const tx = mediaDB.transaction(MEDIA_STORE_NAME, 'readonly');
+              const store = tx.objectStore(MEDIA_STORE_NAME);
+              const cursorReq = store.openCursor();
+              cursorReq.onsuccess = (e) => {
+                const cursor = e.target.result;
+                if (cursor) {
+                  if (cursor.value instanceof Blob) {
+                    mediaURLCache[cursor.key] = URL.createObjectURL(cursor.value);
+                  }
+                  cursor.continue();
+                } else {
+                  resolve();
+                }
+              };
+              cursorReq.onerror = () => resolve();
+            } catch (err) {
+              resolve();
+            }
+          };
+          request.onerror = () => resolve();
+        } catch (err) {
+          resolve();
+        }
+      });
+    }
+
+    function saveMediaBlob(key, blob) {
+      return new Promise((resolve, reject) => {
+        if (mediaURLCache[key] && mediaURLCache[key].startsWith('blob:')) {
+          URL.revokeObjectURL(mediaURLCache[key]);
+        }
+        const objectUrl = URL.createObjectURL(blob);
+        mediaURLCache[key] = objectUrl;
+
+        if (!mediaDB) {
+          resolve(objectUrl);
+          return;
+        }
+        try {
+          const tx = mediaDB.transaction(MEDIA_STORE_NAME, 'readwrite');
+          const store = tx.objectStore(MEDIA_STORE_NAME);
+          const req = store.put(blob, key);
+          req.onsuccess = () => resolve(objectUrl);
+          req.onerror = () => reject(req.error);
+        } catch (err) {
+          resolve(objectUrl);
+        }
+      });
+    }
+
+    function deleteMediaBlob(key) {
+      return new Promise((resolve) => {
+        if (mediaURLCache[key] && mediaURLCache[key].startsWith('blob:')) {
+          URL.revokeObjectURL(mediaURLCache[key]);
+        }
+        delete mediaURLCache[key];
+
+        if (!mediaDB) {
+          resolve();
+          return;
+        }
+        try {
+          const tx = mediaDB.transaction(MEDIA_STORE_NAME, 'readwrite');
+          const store = tx.objectStore(MEDIA_STORE_NAME);
+          const req = store.delete(key);
+          req.onsuccess = () => resolve();
+          req.onerror = () => resolve();
+        } catch (err) {
+          resolve();
+        }
+      });
+    }
+
+    function clearAllMediaBlobs() {
+      return new Promise((resolve) => {
+        Object.keys(mediaURLCache).forEach((key) => {
+          if (mediaURLCache[key] && mediaURLCache[key].startsWith('blob:')) {
+            URL.revokeObjectURL(mediaURLCache[key]);
+          }
+          delete mediaURLCache[key];
+        });
+
+        if (!mediaDB) {
+          resolve();
+          return;
+        }
+        try {
+          const tx = mediaDB.transaction(MEDIA_STORE_NAME, 'readwrite');
+          const store = tx.objectStore(MEDIA_STORE_NAME);
+          const req = store.clear();
+          req.onsuccess = () => resolve();
+          req.onerror = () => resolve();
+        } catch (err) {
+          resolve();
+        }
+      });
+    }
+
+    /*************************************************************************
+     * 1.5. HARD-CODED STATIC ASSETS FOR RENDER DEPLOYMENT (./assets/...)
+     *************************************************************************/
+    const STATIC_MEDIA_PATHS = {
+      p1_1: './assets/1.mov',    // April 2026 — Our first ride together (autoplay landscape video)
+      p1_2: './assets/2.jpg',    // Jun 2026 — Got to dance with you for first time
+      p1_3: './assets/3.jpg',    // Jun 2026 — Hard Goodbye
+      p1_4: './assets/4.jpg',    // Jun 2026 — Promise to keep her close to my heart
+      p1_5: './assets/5.jpg',    // Aug 2026 — Came to receive my princess
+      p2_1: './assets/6.jpg',    // 22 Aug 2026 — She said yes
+      p2_2: './assets/7.jpg',    // Sep 2026 — Took our blessings (portrait)
+      p2_3: './assets/8.jpg',    // Sep 2026 — First cuddle
+      p2_4: './assets/9.jpg',    // Sep 2026 — Movie date
+      p3_1: './assets/10.jpg',   // Oct 2026 — Beach trip
+      p3_2: './assets/11.jpg',   // Oct 2026 — Garba Night
+      p3_3: './assets/12.jpg',   // Dec 2026 — Mysore visit
+      soundtrack_audio: './assets/music.mp3', // Tum Ho Toh (Saiyaara)
+    };
+
+    function preloadStaticAssets() {
+      Object.entries(STATIC_MEDIA_PATHS).forEach(([key, path]) => {
+        if (!mediaURLCache[key]) {
+          mediaURLCache[key] = path;
+        }
+      });
+    }
+
+    /*************************************************************************
+     * 2. DEFAULT DATA & LOCALSTORAGE PERSISTENCE
+     *************************************************************************/
+    const STORAGE_KEY = 'our_2026_koustav_simmu_v4';
+
+    const DEFAULT_DATA = {
+      coupleNames: 'Koustav & Simmu',
+      anniversaryBadge: '2026 • Haldia ↔ Bangalore',
+      coverSubtitle: 'From chai & maggi dates to midnight cuddles — every moment of our 2026 wrapped with love.',
+      stats: [
+        { value: 133, label: 'Days together (officially)', emoji: '💍' },
+        { value: 257, label: 'Days together (unofficially)', emoji: '💫' },
+        { value: 8, label: 'Dates in Haldia', emoji: '☕' },
+        { value: 26, label: 'Dates in Bangalore', emoji: '🌆' },
+        { value: 2, label: 'Trips taken', emoji: '🧳' },
+      ],
+      persona: {
+        archetype: 'Chai, Maggie & Cuddle Paglus',
+        description: 'We take chai or maggi dates whenever we are together and we always find time for each other at weekends so that we can cuddle throughout the night.',
+        traits: ['☕ Chai & Maggi Soulmates', '🌙 Weekend Cuddle Paglus', '💛 Always Making Time'],
+      },
+      scrapbookPages: [
+        {
+          title: '2026 Polaroid Scrapbook',
+          subtitle: 'Part 1 • Where the magic began',
+          items: [
+            {
+              id: 'p1_1',
+              date: 'April 2026',
+              caption: 'Our first ride together',
+              note: 'Wind in our hair, endless smiles, and the start of our favorite journey together.',
+              mediaType: 'video',
+              orientation: 'landscape',
+              emoji: '🛵',
+              gradient: 'from-rose-400/50 via-amber-300/30 to-plum-800/80',
+            },
+            {
+              id: 'p1_2',
+              date: 'Jun 2026',
+              caption: 'Got to dance with you for first time',
+              note: 'Two left feet or not, dancing with you felt like a scene straight out of a movie.',
+              mediaType: 'photo',
+              orientation: 'portrait',
+              emoji: '💃',
+              gradient: 'from-fuchsia-400/45 via-rose-400/35 to-plum-900/80',
+            },
+            {
+              id: 'p1_3',
+              date: 'Jun 2026',
+              caption: 'Hard Goodbye',
+              note: 'The toughest farewell, counting down every single second until we met again.',
+              mediaType: 'photo',
+              orientation: 'portrait',
+              emoji: '🥺',
+              gradient: 'from-indigo-400/45 via-purple-400/35 to-plum-900/80',
+            },
+            {
+              id: 'p1_4',
+              date: 'Jun 2026',
+              caption: 'Promise to keep her close to my heart',
+              note: 'No matter the distance, you are always right here—safe and close to my heart.',
+              mediaType: 'photo',
+              orientation: 'portrait',
+              emoji: '🤍',
+              gradient: 'from-pink-400/45 via-rose-300/35 to-plum-900/80',
+            },
+            {
+              id: 'p1_5',
+              date: 'Aug 2026',
+              caption: 'Came to receive my princess',
+              note: 'The happiest wait—finally having my princess right back in my arms.',
+              mediaType: 'photo',
+              orientation: 'portrait',
+              emoji: '👑',
+              gradient: 'from-amber-400/45 via-rosegold-400/35 to-plum-900/80',
+            },
+          ],
+        },
+        {
+          title: '2026 Polaroid Scrapbook',
+          subtitle: 'Part 2 • Officially ours',
+          items: [
+            {
+              id: 'p2_1',
+              date: '22 Aug 2026',
+              caption: 'She said yes',
+              note: 'The best day of 2026. Official forever starts right here.',
+              mediaType: 'photo',
+              orientation: 'portrait',
+              emoji: '💍',
+              gradient: 'from-rose-500/50 via-pink-400/35 to-plum-900/80',
+            },
+            {
+              id: 'p2_2',
+              date: 'Sep 2026',
+              caption: 'Took our blessings',
+              note: 'Grateful hearts, peaceful prayers, and wishing for a lifetime together.',
+              mediaType: 'photo',
+              orientation: 'portrait',
+              emoji: '🙏',
+              gradient: 'from-amber-400/45 via-orange-300/35 to-plum-900/80',
+            },
+            {
+              id: 'p2_3',
+              date: 'Sep 2026',
+              caption: 'First cuddle',
+              note: 'The warmest, safest place on earth—wrapped up together all night.',
+              mediaType: 'photo',
+              orientation: 'portrait',
+              emoji: '🫂',
+              gradient: 'from-rosegold-400/50 via-rose-300/35 to-plum-900/80',
+            },
+            {
+              id: 'p2_4',
+              date: 'Sep 2026',
+              caption: 'Movie date',
+              note: 'Popcorn, holding hands in the dark, and stealing glances the whole time.',
+              mediaType: 'photo',
+              orientation: 'portrait',
+              emoji: '🍿',
+              gradient: 'from-violet-400/45 via-fuchsia-400/35 to-plum-900/80',
+            },
+          ],
+        },
+        {
+          title: '2026 Polaroid Scrapbook',
+          subtitle: 'Part 3 • Adventures & forever to go',
+          items: [
+            {
+              id: 'p3_1',
+              date: 'Oct 2026',
+              caption: 'Beach trip',
+              note: 'Ocean waves, golden sunset, and our footprints side by side in the sand.',
+              mediaType: 'photo',
+              orientation: 'portrait',
+              emoji: '🏖️',
+              gradient: 'from-sky-400/45 via-teal-300/35 to-plum-900/80',
+            },
+            {
+              id: 'p3_2',
+              date: 'Oct 2026',
+              caption: 'Garba Night',
+              note: 'Twirling in festive colors, dandiya beats, and my favorite dance partner.',
+              mediaType: 'photo',
+              orientation: 'portrait',
+              emoji: '✨',
+              gradient: 'from-amber-400/50 via-rose-400/35 to-plum-900/80',
+            },
+            {
+              id: 'p3_3',
+              date: 'Dec 2026',
+              caption: 'Mysore visit',
+              note: 'Royal palaces, cozy winter evenings, and ending 2026 on a high note.',
+              mediaType: 'photo',
+              orientation: 'portrait',
+              emoji: '🏰',
+              gradient: 'from-emerald-400/40 via-amber-300/35 to-plum-900/80',
+            },
+            {
+              id: 'p3_4',
+              date: 'Forever',
+              caption: 'and to many moreee....',
+              note: 'Every chai date, every trip, every cuddle ahead of us in 2027 and beyond.',
+              mediaType: 'finale',
+              orientation: 'portrait',
+              emoji: '♾️',
+              gradient: 'from-rosegold-400/40 via-rose-400/30 to-plum-900/80',
+            },
+          ],
+        },
+      ],
+      soundtrack: {
+        songTitle: 'Tum Ho Toh',
+        artist: 'From the Movie: Saiyaara',
+        reason: 'Playing softly through all our favorite 2026 moments—the melody that always reminds us of each other.',
+        audioMediaKey: 'soundtrack_audio',
+      },
+      awards: [
+        { title: 'Chief Chai & Maggi Craver', winner: 'Both of Us ☕', note: 'Never says no to a late-night maggi or hot chai date.' },
+        { title: 'Best Weekend Cuddle Partner', winner: 'Koustav & Simmu 🫂', note: 'Undefeated champions of cuddling all night long.' },
+        { title: 'Cutest Princess Award', winner: 'Simmu 👑', note: 'Worth every airport & station wait in Bangalore and Haldia.' },
+        { title: 'Best First Ride & Road Trip Captain', winner: 'Koustav 🛵', note: 'From our first ride to beach trips & Mysore visits.' },
+      ],
+      loveLetter: {
+        salutation: 'My Dearest Simmu,',
+        body: '2026 has been the most magical year of my life simply because it had you in it. From our 8 dates in Haldia and 26 dates in Bangalore, to our first ride, our first dance, and the unforgettable 22nd August when you said yes—every single day with you feels like home.\n\nThank you for every chai & maggi date, every weekend cuddle, and every laugh we shared. Here is to keeping you close to my heart forever, and to many moreee memories in 2027.',
+        signOff: 'Forever yours,\nKoustav ♥',
+      },
+      bucketList: [
+        { text: 'Take a cozy mountain trip together 🏔️', done: false },
+        { text: '100+ more chai & maggi dates ☕🍜', done: false },
+        { text: 'Another beach sunset getaway 🌅', done: false },
+        { text: 'Celebrate our 1st official anniversary (22 Aug 2027) 💍', done: false },
+      ],
+    };
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_DATA),
+          ...parsed,
+          persona: { ...DEFAULT_DATA.persona, ...(parsed.persona || {}) },
+          soundtrack: { ...DEFAULT_DATA.soundtrack, ...(parsed.soundtrack || {}) },
+          loveLetter: { ...DEFAULT_DATA.loveLetter, ...(parsed.loveLetter || {}) },
+        };
+      } catch (err) {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    let appData = loadData();
+    let currentSlide = 0;
+    const TOTAL_SLIDES = 10;
+    let currentMode = 'play';
+    let revealedAwards = new Set();
+    let envelopeOpen = false;
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        const ind = document.getElementById('saveIndicator');
+        if (ind) {
+          ind.textContent = 'Saving...';
+          setTimeout(() => { ind.textContent = 'Saved ✓'; }, 350);
+        }
+      } catch (err) {
+        showToast('Could not save changes locally.');
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    /*************************************************************************
+     * 3. NAVIGATION, MODE SWITCHING & SWIPE/KEYBOARD CONTROLS
+     *************************************************************************/
+    function setMode(mode) {
+      currentMode = mode;
+      const playView = document.getElementById('playView');
+      const editView = document.getElementById('editView');
+      const btnPlay = document.getElementById('btnModePlay');
+      const btnEdit = document.getElementById('btnModeEdit');
+
+      if (mode === 'play') {
+        playView.classList.remove('hidden');
+        playView.classList.add('flex');
+        editView.classList.add('hidden');
+        editView.classList.remove('flex');
+        btnPlay.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gradient-to-r from-rosegold-400 to-rose-400 text-plum-950 shadow';
+        btnEdit.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all text-cream/80 hover:text-cream';
+        renderSlide();
+      } else {
+        editView.classList.remove('hidden');
+        editView.classList.add('flex');
+        playView.classList.add('hidden');
+        playView.classList.remove('flex');
+        btnEdit.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-gradient-to-r from-rosegold-400 to-rose-400 text-plum-950 shadow';
+        btnPlay.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all text-cream/80 hover:text-cream';
+        renderEditor();
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < TOTAL_SLIDES - 1) {
+        currentSlide++;
+        renderSlide();
+      } else {
+        launchConfetti();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        renderSlide();
+      }
+    }
+
+    function goToSlide(idx) {
+      currentSlide = Math.max(0, Math.min(TOTAL_SLIDES - 1, idx));
+      renderSlide();
+    }
+
+    // Touch Swipe Support
+    let touchStartX = 0;
+    let touchStartY = 0;
+    document.addEventListener('touchstart', (e) => {
+      if (currentMode !== 'play') return;
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      if (currentMode !== 'play') return;
+      const modal = document.getElementById('polaroidModal');
+      if (modal && !modal.classList.contains('hidden')) return;
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Keyboard Arrows Support
+    document.addEventListener('keydown', (e) => {
+      if (currentMode !== 'play') return;
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'Escape') {
+        closePolaroidModal();
+      }
+    });
+
+    /*************************************************************************
+     * 4. SLIDE RENDERING ENGINE (10 INTERACTIVE SLIDES)
+     *************************************************************************/
+    function renderProgressBars() {
+      const container = document.getElementById('progressContainer');
+      if (!container) return;
+      container.innerHTML = Array.from({ length: TOTAL_SLIDES }, (_, i) => {
+        const width = i < currentSlide ? '100%' : i === currentSlide ? '100%' : '0%';
+        const barBg = i <= currentSlide ? 'bg-gradient-to-r from-rosegold-300 to-rose-300' : 'bg-white/20';
+        return `
+          <button onclick="goToSlide(${i})" aria-label="Slide ${i + 1}" class="flex-1 h-1 rounded-full bg-white/20 overflow-hidden cursor-pointer">
+            <div class="h-full progress-fill ${barBg}" style="width: ${width}; opacity: ${i <= currentSlide ? 1 : 0};"></div>
+          </button>
+        `;
+      }).join('');
+
+      const counter = document.getElementById('slideCounter');
+      if (counter) counter.textContent = `${currentSlide + 1} / ${TOTAL_SLIDES}`;
+      const headerNames = document.getElementById('headerCoupleNames');
+      if (headerNames) headerNames.textContent = appData.coupleNames;
+
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      if (btnPrev) btnPrev.disabled = currentSlide === 0;
+      if (btnNext) btnNext.textContent = currentSlide === TOTAL_SLIDES - 1 ? 'Celebrate 🥂' : 'Next →';
+    }
+
+    function renderPolaroidCard(item, pageIdx, itemIdx) {
+      const isVideo = item.mediaType === 'video';
+      const isFinale = item.mediaType === 'finale';
+      const isLandscape = item.orientation === 'landscape';
+      const mediaUrl = mediaURLCache[item.id] || STATIC_MEDIA_PATHS[item.id] || '';
+      const rotations = [-1.6, 1.5, -1.2, 1.8, -1.4];
+      const rot = isLandscape ? 0 : rotations[itemIdx % rotations.length];
+
+      if (isFinale) {
+        return `
+          <div onclick="openPolaroidModal(${pageIdx}, ${itemIdx})"
+               style="transform: rotate(${rot}deg);"
+               class="finale-polaroid rounded-xl p-3 flex flex-col items-center justify-center text-center cursor-pointer transition-transform hover:scale-[1.03] aspect-[4/5]">
+            <div class="text-3xl mb-2 animate-pulse">${escapeHTML(item.emoji || '♾️')}</div>
+            <p class="font-hand text-xl font-bold text-rosegold-200 leading-tight">${escapeHTML(item.caption)}</p>
+            <span class="mt-2 text-[10px] uppercase tracking-widest text-cream/60">${escapeHTML(item.date)}</span>
+          </div>
+        `;
+      }
+
+      const spanClass = isLandscape ? 'col-span-2' : 'col-span-1';
+      const aspectClass = isLandscape ? 'aspect-video max-h-[185px]' : 'aspect-[4/5]';
+
+      return `
+        <div onclick="openPolaroidModal(${pageIdx}, ${itemIdx})"
+             style="transform: rotate(${rot}deg);"
+             class="polaroid-card ${spanClass} cursor-pointer flex flex-col">
+          <div class="relative w-full ${aspectClass} rounded-[3px] overflow-hidden bg-gradient-to-br ${item.gradient || 'from-rosegold-400/40 to-plum-900'} flex items-center justify-center">
+            ${
+              isVideo
+                ? `<video src="${mediaUrl}" autoplay loop muted playsinline
+                          class="w-full h-full object-cover"
+                          onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                   </video>
+                   <div class="media-fallback hidden flex flex-col items-center justify-center text-center px-2">
+                     <span class="text-3xl drop-shadow">${escapeHTML(item.emoji || '🎬')}</span>
+                     <span class="mt-1 text-[9px] font-sans uppercase tracking-wider text-white/85 bg-black/35 px-2 py-0.5 rounded-full">Place 1.mov in assets/</span>
+                   </div>
+                   <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-black/55 backdrop-blur-sm text-[9px] font-sans font-semibold text-white">▶ Video</span>`
+                : `<img src="${mediaUrl}" alt="${escapeHTML(item.caption)}" loading="lazy"
+                        class="w-full h-full object-cover"
+                        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+                   <div class="media-fallback hidden flex flex-col items-center justify-center text-center px-2">
+                     <span class="text-3xl drop-shadow">${escapeHTML(item.emoji || '📸')}</span>
+                     <span class="mt-1 text-[9px] font-sans uppercase tracking-wider text-white/85 bg-black/35 px-2 py-0.5 rounded-full">Tap to preview</span>
+                   </div>`
+            }
+          </div>
+          <div class="pt-1.5 px-0.5 text-center">
+            <p class="font-hand text-[15px] font-bold leading-tight text-[#261522] line-clamp-2">${escapeHTML(item.caption)}</p>
+            <p class="text-[9px] font-sans font-semibold uppercase tracking-wider text-[#7a5468] mt-0.5">${escapeHTML(item.date)}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScrapbookSlide(pageIdx) {
+      const page = appData.scrapbookPages[pageIdx];
+      return `
+        <div class="slide-enter w-full space-y-3 py-1">
+          <div class="text-center">
+            <span class="inline-block text-[10px] uppercase tracking-[0.2em] text-rosegold-300 font-semibold">${escapeHTML(page.subtitle)}</span>
+            <h2 class="font-serif text-xl font-bold text-cream mt-0.5">${escapeHTML(page.title)}</h2>
+            <p class="text-[11px] text-cream/60">Tap any Polaroid to open full view</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 px-0.5 pb-2">
+            ${page.items.map((item, idx) => renderPolaroidCard(item, pageIdx, idx)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function animateCounters() {
+      document.querySelectorAll('[data-count-target]').forEach((el) => {
+        const target = parseInt(el.getAttribute('data-count-target'), 10) || 0;
+        const duration = 900;
+        const start = performance.now();
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * target).toLocaleString();
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    function renderSlide() {
+      renderProgressBars();
+      const stage = document.getElementById('slideStage');
+      if (!stage) return;
+      stage.scrollTop = 0;
+
+      switch (currentSlide) {
+        // SLIDE 1: COVER
+        case 0:
+          stage.innerHTML = `
+            <div class="slide-enter flex-1 flex flex-col items-center justify-center text-center py-6 space-y-5">
+              <span class="px-3.5 py-1 rounded-full bg-white/10 border border-rosegold-300/30 text-[11px] font-semibold tracking-widest uppercase text-rosegold-200">
+                ${escapeHTML(appData.anniversaryBadge)}
+              </span>
+
+              <div class="relative my-2">
+                <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-rosegold-500/30 to-rose-400/20 border border-rosegold-300/40 flex items-center justify-center heart-glow">
+                  <span class="text-5xl">♥</span>
+                </div>
+              </div>
+
+              <div class="space-y-2 px-2">
+                <p class="text-xs uppercase tracking-[0.28em] text-rosegold-300 font-semibold">Our 2026 Wrapped</p>
+                <h1 class="font-serif text-4xl font-bold text-cream leading-tight">${escapeHTML(appData.coupleNames)}</h1>
+                <p class="text-xs text-cream/75 leading-relaxed max-w-[290px] mx-auto pt-1">
+                  ${escapeHTML(appData.coverSubtitle)}
+                </p>
+              </div>
+
+              <button onclick="startStoryWithMusic()" class="mt-3 px-7 py-3.5 rounded-full bg-gradient-to-r from-rosegold-400 via-rose-400 to-rosegold-300 text-plum-950 font-bold text-sm shadow-xl hover:brightness-110 active:scale-95 transition-all">
+                Start Our Recap ✨
+              </button>
+              <p class="text-[11px] text-rosegold-200/60">♪ Plays “${escapeHTML(appData.soundtrack.songTitle)}” throughout</p>
+            </div>
+          `;
+          break;
+
+        // SLIDE 2: 2026 BY THE NUMBERS (5 STATS)
+        case 1:
+          stage.innerHTML = `
+            <div class="slide-enter w-full flex-1 flex flex-col justify-center space-y-4 py-2">
+              <div class="text-center space-y-1">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-rosegold-300 font-semibold">Every Moment Counted</span>
+                <h2 class="font-serif text-2xl font-bold text-cream">2026 by the Numbers</h2>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                ${appData.stats.map((st, idx) => {
+                  const isLastFull = idx === appData.stats.length - 1 && appData.stats.length % 2 === 1;
+                  return `
+                    <div class="glass-card rounded-2xl p-4 text-center flex flex-col items-center justify-center ${isLastFull ? 'col-span-2 py-4' : ''}">
+                      <span class="text-xl mb-1">${escapeHTML(st.emoji || '✨')}</span>
+                      <div class="font-serif text-3xl font-bold text-rosegold-200" data-count-target="${Number(st.value) || 0}">0</div>
+                      <p class="text-[11px] text-cream/80 mt-1 leading-snug font-medium">${escapeHTML(st.label)}</p>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+          requestAnimationFrame(animateCounters);
+          break;
+
+        // SLIDE 3: OUR 2026 VIBE
+        case 2:
+          stage.innerHTML = `
+            <div class="slide-enter w-full flex-1 flex flex-col justify-center space-y-5 py-2">
+              <div class="text-center space-y-1">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-rosegold-300 font-semibold">Couple Archetype</span>
+                <h2 class="font-serif text-2xl font-bold text-cream">Our 2026 Vibe</h2>
+              </div>
+
+              <div class="glass-card rounded-3xl p-6 text-center space-y-4 relative overflow-hidden">
+                <div class="text-4xl">☕ 🍜 🌙</div>
+                <h3 class="font-serif italic text-2xl font-bold text-rosegold-200 leading-snug">
+                  “${escapeHTML(appData.persona.archetype)}”
+                </h3>
+                <p class="text-xs text-cream/85 leading-relaxed">
+                  ${escapeHTML(appData.persona.description)}
+                </p>
+                <div class="flex flex-wrap justify-center gap-2 pt-2">
+                  ${(appData.persona.traits || []).map(tr => `
+                    <span class="px-3 py-1 rounded-full bg-white/10 border border-rosegold-300/25 text-[11px] font-medium text-rosegold-200">${escapeHTML(tr)}</span>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        // SLIDES 4, 5, 6: POLAROID SCRAPBOOK PAGES 1–3
+        case 3:
+          stage.innerHTML = renderScrapbookSlide(0);
+          break;
+        case 4:
+          stage.innerHTML = renderScrapbookSlide(1);
+          break;
+        case 5:
+          stage.innerHTML = renderScrapbookSlide(2);
+          break;
+
+        // SLIDE 7: OUR 2026 SOUNDTRACK
+        case 6: {
+          const isSpinning = musicPlaying ? '' : 'vinyl-paused';
+          stage.innerHTML = `
+            <div class="slide-enter w-full flex-1 flex flex-col items-center justify-center text-center space-y-5 py-2">
+              <div class="space-y-1">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-rosegold-300 font-semibold">On Repeat All Year</span>
+                <h2 class="font-serif text-2xl font-bold text-cream">Our 2026 Soundtrack</h2>
+              </div>
+
+              <!-- Spinning Vinyl Record -->
+              <div onclick="toggleAudio()" class="relative w-44 h-44 cursor-pointer group">
+                <div class="w-full h-full rounded-full bg-gradient-to-tr from-zinc-950 via-zinc-800 to-zinc-900 border-4 border-rosegold-300/35 shadow-2xl flex items-center justify-center vinyl-spin ${isSpinning}">
+                  <div class="w-32 h-32 rounded-full border border-white/10 flex items-center justify-center">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-rosegold-400 to-rose-500 flex flex-col items-center justify-center text-plum-950 shadow-inner">
+                      <span class="text-xl font-bold">♪</span>
+                      <span class="text-[8px] font-bold uppercase tracking-wider">2026</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <div class="w-3.5 h-3.5 rounded-full bg-plum-950 border border-rosegold-200/60"></div>
+                </div>
+              </div>
+
+              <div class="glass-card w-full rounded-2xl p-4 space-y-2.5">
+                <h3 class="font-serif text-xl font-bold text-rosegold-200">${escapeHTML(appData.soundtrack.songTitle)}</h3>
+                <p class="text-xs font-semibold text-cream/80">${escapeHTML(appData.soundtrack.artist)}</p>
+                <p class="text-[11px] text-cream/70 leading-relaxed">${escapeHTML(appData.soundtrack.reason)}</p>
+
+                <div class="flex items-center justify-center gap-2 pt-2">
+                  <button onclick="toggleAudio()" class="px-5 py-2 rounded-full bg-gradient-to-r from-rosegold-400 to-rose-400 text-plum-950 text-xs font-bold shadow">
+                    ${musicPlaying ? '⏸ Pause Track' : '▶ Play Track'}
+                  </button>
+                  <label class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-cream text-xs font-medium cursor-pointer transition-all">
+                    🎵 Upload MP3
+                    <input type="file" accept="audio/*" class="hidden" onchange="handleAudioUpload(event)" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // SLIDE 8: COUPLE AWARDS
+        case 7:
+          stage.innerHTML = `
+            <div class="slide-enter w-full flex-1 flex flex-col justify-center space-y-3.5 py-2">
+              <div class="text-center space-y-1">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-rosegold-300 font-semibold">Tap Each Envelope to Reveal</span>
+                <h2 class="font-serif text-2xl font-bold text-cream">2026 Couple Awards</h2>
+              </div>
+
+              <div class="space-y-2.5">
+                ${appData.awards.map((aw, idx) => {
+                  const isOpen = revealedAwards.has(idx);
+                  return `
+                    <button onclick="revealAward(${idx})" class="w-full text-left glass-card rounded-2xl p-3.5 transition-all hover:border-rosegold-300/40 ${isOpen ? 'award-revealed border-rosegold-300/50' : ''}">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-rosegold-200">🏆 ${escapeHTML(aw.title)}</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full ${isOpen ? 'bg-rosegold-400/25 text-rosegold-200' : 'bg-white/10 text-cream/70'}">
+                          ${isOpen ? 'Revealed' : 'Tap'}
+                        </span>
+                      </div>
+                      ${
+                        isOpen
+                          ? `<div class="mt-2 pt-2 border-t border-white/10">
+                               <p class="font-serif text-base font-bold text-cream">${escapeHTML(aw.winner)}</p>
+                               <p class="text-[11px] text-cream/70 mt-0.5">${escapeHTML(aw.note)}</p>
+                             </div>`
+                          : `<p class="text-[11px] text-cream/50 mt-1 italic">Tap to see who won this award...</p>`
+                      }
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="text-center pt-1">
+                <button onclick="revealAllAwards()" class="text-[11px] text-rosegold-200/80 hover:text-rosegold-200 underline underline-offset-4">
+                  Reveal All Awards ✨
+                </button>
+              </div>
+            </div>
+          `;
+          break;
+
+        // SLIDE 9: WAX-SEALED LOVE LETTER
+        case 8:
+          stage.innerHTML = `
+            <div class="slide-enter w-full flex-1 flex flex-col items-center justify-center space-y-4 py-2">
+              <div class="text-center space-y-1">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-rosegold-300 font-semibold">A Note From the Heart</span>
+                <h2 class="font-serif text-2xl font-bold text-cream">Love Letter</h2>
+              </div>
+
+              ${
+                !envelopeOpen
+                  ? `<div onclick="toggleEnvelope()" class="envelope-wrapper w-full max-w-[310px] cursor-pointer group">
+                       <div class="relative rounded-2xl bg-gradient-to-br from-[#f8e7df] to-[#e9c8be] text-plum-950 p-6 h-52 shadow-2xl flex flex-col items-center justify-center border border-white/40 transition-transform group-hover:scale-[1.02]">
+                         <div class="w-14 h-14 rounded-full bg-gradient-to-br from-rose-600 to-rose-800 text-cream flex items-center justify-center text-2xl shadow-lg border-2 border-rose-300/50 mb-3">
+                           ♥
+                         </div>
+                         <p class="font-serif text-lg font-bold text-plum-950">For ${escapeHTML(appData.coupleNames)}</p>
+                         <p class="text-xs text-plum-800/80 mt-1 font-medium">Tap the wax seal to open</p>
+                       </div>
+                     </div>`
+                  : `<div class="letter-sheet w-full bg-[#fdf6f0] text-[#2a1524] rounded-2xl p-5 shadow-2xl space-y-3 border border-rosegold-300/40">
+                       <div class="flex items-center justify-between border-b border-rosegold-300/30 pb-2">
+                         <span class="font-serif italic font-bold text-base text-plum-900">${escapeHTML(appData.loveLetter.salutation)}</span>
+                         <button onclick="toggleEnvelope()" class="text-[11px] px-2.5 py-1 rounded-full bg-plum-900/10 hover:bg-plum-900/20 text-plum-900 font-semibold">Close</button>
+                       </div>
+                       <p class="font-hand text-[19px] leading-relaxed whitespace-pre-line text-[#3a1f32]">${escapeHTML(appData.loveLetter.body)}</p>
+                       <p class="font-serif italic font-bold text-sm text-right whitespace-pre-line text-plum-900 pt-2">${escapeHTML(appData.loveLetter.signOff)}</p>
+                     </div>`
+              }
+            </div>
+          `;
+          break;
+
+        // SLIDE 10: 2027 BUCKET LIST & POSTER EXPORT
+        case 9:
+          stage.innerHTML = `
+            <div class="slide-enter w-full flex-1 flex flex-col justify-center space-y-4 py-2">
+              <div class="text-center space-y-1">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-rosegold-300 font-semibold">Here's to Next Year</span>
+                <h2 class="font-serif text-2xl font-bold text-cream">Our 2027 Bucket List</h2>
+              </div>
+
+              <div class="glass-card rounded-2xl p-4 space-y-2.5">
+                ${appData.bucketList.map((item, idx) => `
+                  <button onclick="toggleBucketItem(${idx})" class="w-full flex items-center gap-3 text-left p-2 rounded-xl hover:bg-white/5 transition-all">
+                    <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold border ${item.done ? 'bg-rosegold-400 border-rosegold-400 text-plum-950' : 'border-rosegold-300/40 text-transparent'}">✓</span>
+                    <span class="text-xs flex-1 ${item.done ? 'line-through text-cream/50' : 'text-cream/90'}">${escapeHTML(item.text)}</span>
+                  </button>
+                `).join('')}
+
+                <div class="flex gap-2 pt-2 border-t border-white/10">
+                  <input id="quickBucketInput" type="text" placeholder="Add a 2027 dream..." class="flex-1 bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-cream placeholder-cream/40 focus:outline-none focus:border-rosegold-300" />
+                  <button onclick="addQuickBucketItem()" class="px-3.5 py-2 rounded-xl bg-rosegold-400 text-plum-950 font-bold text-xs">+ Add</button>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 pt-1">
+                <button onclick="launchConfetti()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-rosegold-400 via-rose-400 to-rosegold-300 text-plum-950 font-bold text-xs shadow-xl hover:brightness-110 transition-all">
+                  🥂 Celebrate Our 2026 & 2027!
+                </button>
+              </div>
+            </div>
+          `;
+          break;
+      }
+    }
+
+    /*************************************************************************
+     * 5. INTERACTIVE SLIDE HELPERS & LIGHTBOX MODAL
+     *************************************************************************/
+    function openPolaroidModal(pageIdx, itemIdx) {
+      const page = appData.scrapbookPages[pageIdx];
+      if (!page || !page.items[itemIdx]) return;
+      const item = page.items[itemIdx];
+      const modal = document.getElementById('polaroidModal');
+      const content = document.getElementById('polaroidModalContent');
+      const mediaUrl = mediaURLCache[item.id] || STATIC_MEDIA_PATHS[item.id] || '';
+      const isVideo = item.mediaType === 'video';
+      const isFinale = item.mediaType === 'finale';
+      const isLandscape = item.orientation === 'landscape';
+
+      if (isVideo && musicPlaying) {
+        musicPausedByVideo = true;
+        pauseMusicInternal();
+      }
+
+      content.innerHTML = `
+        ${
+          isFinale
+            ? `<div class="aspect-[4/5] rounded bg-gradient-to-br from-plum-900 to-plum-950 text-cream flex flex-col items-center justify-center p-6 text-center">
+                 <div class="text-5xl mb-3">${escapeHTML(item.emoji || '♾️')}</div>
+                 <p class="font-hand text-3xl font-bold text-rosegold-200">${escapeHTML(item.caption)}</p>
+               </div>`
+            : isVideo
+              ? `<div class="w-full ${isLandscape ? 'aspect-video' : 'aspect-[4/5]'} rounded overflow-hidden bg-black flex items-center justify-center">
+                   <video id="modalVideoPlayer" src="${mediaUrl}" controls autoplay playsinline class="w-full h-full object-contain"></video>
+                 </div>`
+              : `<div class="w-full ${isLandscape ? 'aspect-video' : 'aspect-[4/5]'} rounded overflow-hidden bg-plum-950/10 flex items-center justify-center">
+                   <img src="${mediaUrl}" alt="${escapeHTML(item.caption)}" class="w-full h-full object-cover" />
+                 </div>`
+        }
+        <div class="pt-3 px-1 text-center space-y-1">
+          <span class="text-[10px] font-sans font-bold uppercase tracking-widest text-[#8c5e74]">${escapeHTML(item.date)}</span>
+          <h3 class="font-hand text-2xl font-bold text-[#261522] leading-tight">${escapeHTML(item.caption)}</h3>
+          <p class="text-xs font-sans text-[#5a3b4c] leading-relaxed pt-0.5">${escapeHTML(item.note || '')}</p>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePolaroidModal() {
+      const modal = document.getElementById('polaroidModal');
+      if (!modal) return;
+      const vid = document.getElementById('modalVideoPlayer');
+      if (vid) vid.pause();
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (musicPausedByVideo) {
+        musicPausedByVideo = false;
+        playMusicInternal();
+      }
+    }
+
+    function revealAward(idx) {
+      revealedAwards.add(idx);
+      renderSlide();
+    }
+
+    function revealAllAwards() {
+      appData.awards.forEach((_, idx) => revealedAwards.add(idx));
+      renderSlide();
+      launchConfetti();
+    }
+
+    function toggleEnvelope() {
+      envelopeOpen = !envelopeOpen;
+      renderSlide();
+    }
+
+    function toggleBucketItem(idx) {
+      appData.bucketList[idx].done = !appData.bucketList[idx].done;
+      saveData();
+      renderSlide();
+    }
+
+    function addQuickBucketItem() {
+      const input = document.getElementById('quickBucketInput');
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) return;
+      appData.bucketList.push({ text: val, done: false });
+      saveData();
+      renderSlide();
+      showToast('Added to your 2027 list! ✨');
+    }
+
+    function openResetModal() {
+      const m = document.getElementById('resetModal');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById('resetModal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+
+    async function confirmReset() {
+      localStorage.removeItem(STORAGE_KEY);
+      await clearAllMediaBlobs();
+      appData = structuredClone(DEFAULT_DATA);
+      await preloadStaticAssets();
+      revealedAwards.clear();
+      envelopeOpen = false;
+      closeResetModal();
+      if (currentMode === 'edit') renderEditor();
+      else renderSlide();
+      showToast('Reset to Koustav & Simmu defaults ✨');
+    }
+
+    /*************************************************************************
+     * 6. CUSTOMIZE EDITOR & MEDIA UPLOADS
+     *************************************************************************/
+    function renderEditor() {
+      const form = document.getElementById('editorForm');
+      if (!form) return;
+
+      form.innerHTML = `
+        <!-- Cover Details -->
+        <div class="glass-card rounded-2xl p-4 space-y-3">
+          <h3 class="font-serif text-base font-bold text-rosegold-200">1. Cover & Names</h3>
+          <div>
+            <label class="block text-[11px] text-cream/70 mb-1">Couple Names</label>
+            <input type="text" value="${escapeHTML(appData.coupleNames)}"
+                   oninput="appData.coupleNames = this.value; saveData();"
+                   class="w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-cream" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-cream/70 mb-1">Badge Text</label>
+            <input type="text" value="${escapeHTML(appData.anniversaryBadge)}"
+                   oninput="appData.anniversaryBadge = this.value; saveData();"
+                   class="w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-cream" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-cream/70 mb-1">Cover Subtitle</label>
+            <textarea rows="2" oninput="appData.coverSubtitle = this.value; saveData();"
+                      class="w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-cream">${escapeHTML(appData.coverSubtitle)}</textarea>
+          </div>
+        </div>
+
+        <!-- 2026 By The Numbers -->
+        <div class="glass-card rounded-2xl p-4 space-y-3">
+          <h3 class="font-serif text-base font-bold text-rosegold-200">2. 2026 by the Numbers</h3>
+          <div class="space-y-2.5">
+            ${appData.stats.map((st, idx) => `
+              <div class="flex gap-2 items-center">
+                <input type="number" value="${Number(st.value) || 0}"
+                       oninput="appData.stats[${idx}].value = Number(this.value) || 0; saveData();"
+                       class="w-20 bg-white/10 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-cream" />
+                <input type="text" value="${escapeHTML(st.label)}"
+                       oninput="appData.stats[${idx}].label = this.value; saveData();"
+                       class="flex-1 bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-cream" />
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Our 2026 Vibe -->
+        <div class="glass-card rounded-2xl p-4 space-y-3">
+          <h3 class="font-serif text-base font-bold text-rosegold-200">3. Our 2026 Vibe</h3>
+          <div>
+            <label class="block text-[11px] text-cream/70 mb-1">Vibe Title</label>
+            <input type="text" value="${escapeHTML(appData.persona.archetype)}"
+                   oninput="appData.persona.archetype = this.value; saveData();"
+                   class="w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-cream" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-cream/70 mb-1">Description</label>
+            <textarea rows="3" oninput="appData.persona.description = this.value; saveData();"
+                      class="w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-cream">${escapeHTML(appData.persona.description)}</textarea>
+          </div>
+        </div>
+
+        <!-- Polaroid Scrapbook Media -->
+        <div class="glass-card rounded-2xl p-4 space-y-4">
+          <h3 class="font-serif text-base font-bold text-rosegold-200">4. Polaroid Scrapbook (Photos & Video)</h3>
+          ${appData.scrapbookPages.map((page, pIdx) => `
+            <div class="space-y-2.5 pt-2 border-t border-white/10">
+              <p class="text-[11px] uppercase tracking-wider text-rosegold-300 font-semibold">${escapeHTML(page.subtitle)}</p>
+              ${page.items.map((item, iIdx) => {
+                const isFinale = item.mediaType === 'finale';
+                const acceptType = item.mediaType === 'video' ? 'video/*,.mp4,.mov,.MOV,video/quicktime' : 'image/*';
+                const orientLabel = item.mediaType === 'video' ? '16:9 Video' : '4:5 Portrait';
+                return `
+                  <div class="bg-white/5 rounded-xl p-3 space-y-2 border border-white/10">
+                    <div class="flex gap-2">
+                      <input type="text" value="${escapeHTML(item.date)}"
+                             oninput="appData.scrapbookPages[${pIdx}].items[${iIdx}].date = this.value; saveData();"
+                             class="w-28 bg-white/10 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-cream" />
+                      <input type="text" value="${escapeHTML(item.caption)}"
+                             oninput="appData.scrapbookPages[${pIdx}].items[${iIdx}].caption = this.value; saveData();"
+                             class="flex-1 bg-white/10 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-cream" />
+                    </div>
+                    ${
+                      !isFinale
+                        ? `<div class="flex items-center justify-between gap-2 pt-1">
+                             <span class="text-[10px] text-cream/60">${orientLabel} • ${escapeHTML(STATIC_MEDIA_PATHS[item.id] || 'Custom')}</span>
+                             <div class="flex gap-1.5">
+                               <label class="px-2.5 py-1 rounded-lg bg-rosegold-400/25 hover:bg-rosegold-400/35 text-rosegold-200 text-[11px] font-semibold cursor-pointer">
+                                 ${item.mediaType === 'video' ? 'Upload Video' : 'Upload Photo'}
+                                 <input type="file" accept="${acceptType}" class="hidden" onchange="handleMediaUpload(event, '${item.id}')" />
+                               </label>
+                               <button onclick="removeMedia('${item.id}')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-rose-500/25 text-cream/70 text-[11px]">✕</button>
+                             </div>
+                           </div>`
+                        : ''
+                    }
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Soundtrack -->
+        <div class="glass-card rounded-2xl p-4 space-y-3">
+          <h3 class="font-serif text-base font-bold text-rosegold-200">5. Soundtrack (./assets/music.mp3)</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" value="${escapeHTML(appData.soundtrack.songTitle)}"
+                   oninput="appData.soundtrack.songTitle = this.value; saveData(); syncAudioUI();"
+                   class="bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-cream" />
+            <input type="text" value="${escapeHTML(appData.soundtrack.artist)}"
+                   oninput="appData.soundtrack.artist = this.value; saveData();"
+                   class="bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-cream" />
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="px-3 py-1.5 rounded-xl bg-rosegold-400/25 hover:bg-rosegold-400/35 text-rosegold-200 text-xs font-semibold cursor-pointer">
+              🎵 Upload Custom MP3
+              <input type="file" accept="audio/*" class="hidden" onchange="handleAudioUpload(event)" />
+            </label>
+            <button onclick="removeAudioTrack()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-rose-500/25 text-xs text-cream/75">Remove</button>
+          </div>
+        </div>
+
+        <!-- Love Letter -->
+        <div class="glass-card rounded-2xl p-4 space-y-3">
+          <h3 class="font-serif text-base font-bold text-rosegold-200">6. Love Letter</h3>
+          <input type="text" value="${escapeHTML(appData.loveLetter.salutation)}"
+                 oninput="appData.loveLetter.salutation = this.value; saveData();"
+                 class="w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-cream" />
+          <textarea rows="5" oninput="appData.loveLetter.body = this.value; saveData();"
+                    class="w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-cream">${escapeHTML(appData.loveLetter.body)}</textarea>
+          <textarea rows="2" oninput="appData.loveLetter.signOff = this.value; saveData();"
+                    class="w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-cream">${escapeHTML(appData.loveLetter.signOff)}</textarea>
+        </div>
+      `;
+    }
+
+    async function handleMediaUpload(e, mediaKey) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        await saveMediaBlob(mediaKey, file);
+        renderEditor();
+        const isVideoFile = file.type.startsWith('video/') || /\.(mp4|mov|webm|m4v)$/i.test(file.name || '');
+        showToast(isVideoFile ? 'Landscape video saved! 🎬' : 'Photo saved! 📸');
+      } catch (err) {
+        showToast('Could not save file to browser storage.');
+      }
+    }
+
+    async function removeMedia(mediaKey) {
+      await deleteMediaBlob(mediaKey);
+      renderEditor();
+      showToast('Media removed');
+    }
+
+    async function handleAudioUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const key = appData.soundtrack.audioMediaKey || 'soundtrack_audio';
+      try {
+        const url = await saveMediaBlob(key, file);
+        const audioEl = document.getElementById('bgMusicPlayer');
+        audioEl.src = url;
+        if (musicPlaying) {
+          stopSynthFallback();
+          audioEl.play().catch(() => {});
+        } else {
+          playMusicInternal();
+        }
+        if (currentMode === 'edit') renderEditor();
+        else renderSlide();
+        showToast('Tum Ho Toh track saved & playing! 🎵');
+      } catch (err) {
+        showToast('Could not save audio file.');
+      }
+    }
+
+    async function removeAudioTrack() {
+      const key = appData.soundtrack.audioMediaKey || 'soundtrack_audio';
+      const audioEl = document.getElementById('bgMusicPlayer');
+      audioEl.pause();
+      audioEl.removeAttribute('src');
+      await deleteMediaBlob(key);
+      if (musicPlaying) startSynthFallback();
+      renderEditor();
+      showToast('Custom audio removed');
+    }
+
+    /*************************************************************************
+     * 7. GLOBAL CONTINUOUS MUSIC PLAYER (UPLOADED MP3 + ROMANTIC SYNTH FALLBACK)
+     *************************************************************************/
+    let audioCtx = null;
+    let musicPlaying = false;
+    let musicPausedByVideo = false;
+    let musicTimer = null;
+    let noteIndex = 0;
+
+    // Gentle romantic music-box melody (fallback when no MP3 is uploaded yet)
+    const melodyNotes = [
+      293.66, 369.99, 440.00, 587.33, 554.37, 440.00,
+      246.94, 369.99, 493.88, 587.33, 493.88, 369.99,
+      196.00, 293.66, 392.00, 493.88, 440.00, 392.00,
+      220.00, 329.63, 440.00, 554.37, 440.00, 329.63,
+    ];
+
+    function playSynthNote(freq) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.055, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.4);
+    }
+
+    function startSynthFallback() {
+      stopSynthFallback();
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      playSynthNote(melodyNotes[noteIndex % melodyNotes.length]);
+      noteIndex++;
+      musicTimer = setInterval(() => {
+        playSynthNote(melodyNotes[noteIndex % melodyNotes.length]);
+        noteIndex++;
+      }, 650);
+    }
+
+    function stopSynthFallback() {
+      if (musicTimer) {
+        clearInterval(musicTimer);
+        musicTimer = null;
+      }
+    }
+
+    function syncAudioUI() {
+      const icon = document.getElementById('audioIcon');
+      const label = document.getElementById('audioLabel');
+      const eq = document.getElementById('topEqBars');
+      if (icon) icon.textContent = musicPlaying ? '⏸' : '▶';
+      if (label) label.textContent = `♪ ${appData.soundtrack.songTitle || 'Tum Ho Toh'}`;
+      if (eq) {
+        if (musicPlaying) eq.classList.add('eq-playing');
+        else eq.classList.remove('eq-playing');
+      }
+    }
+
+    function playMusicInternal() {
+      const audioEl = document.getElementById('bgMusicPlayer');
+      const key = appData.soundtrack.audioMediaKey || 'soundtrack_audio';
+      const uploadedUrl = mediaURLCache[key];
+
+      if (uploadedUrl) {
+        stopSynthFallback();
+        if (audioEl.getAttribute('src') !== uploadedUrl) {
+          audioEl.setAttribute('src', uploadedUrl);
+        }
+        audioEl.play().catch(() => {
+          startSynthFallback();
+        });
+      } else {
+        startSynthFallback();
+      }
+      musicPlaying = true;
+      syncAudioUI();
+      if (currentMode === 'play' && currentSlide === 6) renderSlide();
+    }
+
+    function pauseMusicInternal() {
+      const audioEl = document.getElementById('bgMusicPlayer');
+      if (audioEl) audioEl.pause();
+      stopSynthFallback();
+      musicPlaying = false;
+      syncAudioUI();
+      if (currentMode === 'play' && currentSlide === 6) renderSlide();
+    }
+
+    function startStoryWithMusic() {
+      if (!musicPlaying) playMusicInternal();
+      nextSlide();
+    }
+
+    function toggleAudio() {
+      if (!musicPlaying) playMusicInternal();
+      else pauseMusicInternal();
+    }
+
+    /*************************************************************************
+     * 8. CONFETTI CELEBRATION (HTML5 CANVAS)
+     *************************************************************************/
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const ctx = canvas.getContext('2d');
+      const colors = ['#eeb5a7', '#f7d6ce', '#fb7185', '#fde68a', '#ffffff'];
+
+      for (let i = 0; i < 110; i++) {
+        confettiParticles.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+          y: canvas.height * 0.65,
+          vx: (Math.random() - 0.5) * 12,
+          vy: -Math.random() * 14 - 4,
+          size: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.2,
+          life: 1,
+        });
+      }
+
+      if (!confettiAnimId) {
+        function animateConfetti() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiParticles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.28;
+            p.rot += p.vrot;
+            p.life -= 0.011;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            ctx.restore();
+          });
+          confettiParticles = confettiParticles.filter(p => p.life > 0);
+          if (confettiParticles.length > 0) {
+            confettiAnimId = requestAnimationFrame(animateConfetti);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiAnimId = null;
+          }
+        }
+        animateConfetti();
+      }
+      showToast('Cheers to 2027, Koustav & Simmu! 🥂✨');
+    }
+
+    /*************************************************************************
+     * 9. INITIALIZATION
+     *************************************************************************/
+    function initFloatingHearts() {
+      const layer = document.getElementById('bokehLayer');
+      const symbols = ['♥', '✦', '✧', '♡'];
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-heart text-rosegold-300';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = Math.random() * 100 + '%';
+        el.style.fontSize = (Math.random() * 12 + 10) + 'px';
+        el.style.animationDuration = (Math.random() * 10 + 12) + 's';
+        el.style.animationDelay = (Math.random() * 10) + 's';
+        layer.appendChild(el);
+      }
+    }
+
+    window.onload = async function () {
+      initFloatingHearts();
+      await initMediaDB();
+      preloadStaticAssets();
+      const audioKey = appData.soundtrack.audioMediaKey || 'soundtrack_audio';
+      if (mediaURLCache[audioKey]) {
+        document.getElementById('bgMusicPlayer').src = mediaURLCache[audioKey];
+      }
+      syncAudioUI();
+      renderSlide();
+    };
+  </script>
+</body>
+</html>
